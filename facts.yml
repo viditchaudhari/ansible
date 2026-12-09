@@ -1,0 +1,7 @@
+---
+- name: using facts in a playbook
+  hosts: all
+  tasks: 
+    - name: gathering facts using playbook
+      debug: 
+       var: ansible_facts.virtualization_type

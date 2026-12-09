@@ -1,0 +1,13 @@
+---
+- name: playbook for adding user and group simultaneously
+  hosts: all
+  tasks:
+   - group:
+      name: ansible
+      state: present 
+   - user:
+      name: user1
+      uid: 1003
+      comment: user1 for testing
+      state: present
+      groups: ansible

@@ -1,0 +1,12 @@
+---
+- name: using register variable in playbook
+  hosts: all
+  tasks: 
+    - name: creating a user
+      user: 
+        name: viditt
+        state: absent
+      register: user_present
+    - name: printing the value of user_present
+      debug:
+        var: user_present

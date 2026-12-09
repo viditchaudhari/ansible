@@ -1,0 +1,17 @@
+---
+- name: adding user by using ansible playbook
+  hosts: all
+  vars_files:
+    - array_data.yml
+
+  tasks: 
+   - name: adding user using array
+     group:
+       name: "{{ user.developer.group }}"
+       state: present
+   - name: adding user using array
+     user:
+       name: "{{ user.developer.name }}"
+       group: "{{ user.developer.group }}"
+       groups: "wheel"
+       state: present

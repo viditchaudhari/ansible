@@ -1,0 +1,12 @@
+---
+- name: using conditonal statement in a playbook
+  hosts: all
+  vars_files: array_data.yml
+  tasks:
+   - name: install apache
+     debug:
+       var:  ansible_facts.memtotal_mb 
+   - name:
+     debug:
+       var:  user.tester.name_1 
+     when: ansible_facts.memtotal_mb != 15608 and  user.tester.name_1 is defined

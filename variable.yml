@@ -1,0 +1,17 @@
+---
+- name: using variable in a playbook
+  hosts: all
+  vars_files: variable.txt
+  tasks:
+   - yum:
+        name: "{{package_name}}"
+        state: present
+   - service:
+        name: "{{package_name}}"
+        state: started
+        enabled: true
+   - name: Create a directory if it does not exist
+     ansible.builtin.file:
+       path: "{{dir_name}}"
+       state: directory
+       mode: '0777'
