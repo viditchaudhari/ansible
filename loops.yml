@@ -1,0 +1,13 @@
+---
+- name: using loops in a anisble playbook
+  hosts: all
+  tasks:
+   - name: adding mutliple user in servera
+     user:
+      name: "{{item}}" #loop uses item variable 
+      state: present
+     loop:
+       - a
+       - b
+       - c
+
