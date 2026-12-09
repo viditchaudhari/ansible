@@ -11,3 +11,25 @@
        - b
        - c
 
+- name: loops in a playbook
+  hosts: all
+  vars_files: loopgroup.yml
+  tasks:
+   - name: adding multiple group
+     group:
+        name: "{{item}}"
+        state: present
+     loop: "{{group_name}}" 
+   - name: adding multiple user
+     user:
+        name: "{{item.name}}"
+        group: "{{item.group}}"
+        state: present
+     loop:
+        - name: sandeep
+          group: developer
+        - name: anulita
+          group: tester
+        - name: irfan
+          group: qa
+    
